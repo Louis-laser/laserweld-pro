@@ -81,3 +81,10 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+// 页面请求立即接管新版本
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
